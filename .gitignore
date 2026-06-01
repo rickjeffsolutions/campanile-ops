@@ -1,0 +1,117 @@
+# campanile-ops .gitignore
+# started this file at like 1am and kept adding things as i found them
+# TODO: ask Renata if we have a standard template for this across repos
+
+# ========================
+# python / build artifacts
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+*.whl
+
+# ========================
+# env / secrets
+# DO NOT COMMIT KEYS. yes i mean you. yes you specifically.
+# ========================
+.env
+.env.*
+!.env.example
+*.env.local
+config/secrets.yml
+config/keys.json
+secrets/
+# nb: the stripe key is in config/payment_gateway.py — Fatima said it's fine for now
+# (it is not fine. TODO CR-2291)
+
+# ========================
+# venv / local python
+# ========================
+venv/
+.venv/
+env/
+ENV/
+.virtualenv/
+
+# ========================
+# the cursed local test db
+# DO NOT. do not commit this. it has 3000 fake English cathedrals
+# that Marcus generated in January and i'm not cleaning that up again
+# ========================
+*.db
+*.sqlite
+*.sqlite3
+local_test_data/
+test_fixtures/cathedrals/
+# ugh... and the campanile registry dump from the mapping sprint
+campanile_registry_local.*
+campanile_dump_*.sql
+
+# ========================
+# IDE / editor junk
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# почему это всегда появляется снова
+.project
+.classpath
+
+# ========================
+# logs / coverage / tmp
+# ========================
+*.log
+logs/
+*.cover
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+tmp/
+temp/
+scratch/
+# scratch/ has been in here since JIRA-8827 and i still use it every day so
+
+# ========================
+# frontend (if we ever finish the dashboard, lol)
+# ========================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+.next/
+out/
+
+# ========================
+# docker / local infra
+# ========================
+docker-compose.override.yml
+.docker/
+# don't ask about the override file. just don't. 별로 얘기하고 싶지 않아
+
+# ========================
+# misc artifacts i've been burned by before
+# ========================
+*.bak
+*.orig
+*.rej
+*.patch
+upload_staging/
+exports/
